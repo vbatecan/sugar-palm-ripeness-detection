@@ -5,11 +5,11 @@ from tqdm import tqdm
 from ultralytics import YOLO
 
 # Load the model
-model = YOLO('best.pt')
+model = YOLO('best2.pt')
 
 # Path to the folder containing images
 # image_folder = '/home/nytri/Downloads/KAONG IMAGES'  # Update this path
-output_folder = 'predictions/tests'  # Update this path
+output_folder = 'predictions\\tests'  # Update this path
 
 # Create output folder if it doesn't exist
 os.makedirs(output_folder, exist_ok=True)
@@ -25,6 +25,8 @@ def annotate_image(image, results):
                 # Set colors
                 if class_name == "ripe":
                     color = (255, 0, 255)
+                elif class_name == "rotten":
+                    color = (0, 0, 255)
                 else:
                     color = (0, 255, 0)
                 x1, y1, x2, y2 = box.xyxy[0]  # Get box coordinates
